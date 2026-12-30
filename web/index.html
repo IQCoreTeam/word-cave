@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cave of Words</title>
+<meta name="description" content="Words left on a cave wall for whoever walks in next, carved on Solana.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2/dist/galmuri.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b0809'/%3E%3Cpath d='M3 5h2v2H3z' fill='%23c8743a'/%3E%3Cpath d='M3 2h2v3H3z' fill='%23d9a441'/%3E%3Cpath d='M4 1h1v1H4z' fill='%23ffd866'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="cave"></canvas>
+
+<header>
+  <button id="nav_entrance" data-t="entrance" hidden></button>
+  <button id="nav_write" data-t="write" hidden></button>
+  <button id="nav_about" data-t="about"></button>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+  </select>
+</header>
+
+<section id="menu">
+  <h1 data-t="title"></h1>
+  <p data-t="tagline"></p>
+  <button id="menu_walk" class="lit" data-t="walk"></button>
+  <button id="menu_write" data-t="write"></button>
+</section>
+
+<p id="hint" hidden></p>
+
+<dialog id="who">
+  <h2 data-t="whoTitle"></h2>
+  <p class="soft" data-t="whoHint"></p>
+  <div id="who_list" class="col"></div>
+</dialog>
+
+<dialog id="read">
+  <p id="read_words"></p>
+  <p id="read_meta" class="soft"></p>
+  <div class="row">
+    <button id="read_link" class="lit"></button>
+    <a id="read_tx" target="_blank" rel="noopener" data-t="onChain"></a>
+    <button id="read_close" data-t="close"></button>
+  </div>
+</dialog>
+
+<dialog id="write">
+  <form id="write_form" method="dialog">
+    <h2 data-t="writeTitle"></h2>
+    <label><span data-t="toWhom"></span><select id="f_to"></select></label>
+    <label><span data-t="youAre"></span><select id="f_from"></select></label>
+    <label><span data-t="words"></span><small id="f_count">0 / 280</small>
+      <textarea id="f_words" maxlength="280" rows="5" required data-tp="wordsHint"></textarea></label>
+    <p class="soft" data-t="warn"></p>
+    <p id="write_error" class="error" hidden></p>
+    <div class="row">
+      <button type="button" id="write_cancel" data-t="notYet"></button>
+      <button id="write_go" class="lit" data-t="carve"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="about">
+  <h2 data-t="aboutTitle"></h2>
+  <p data-t="about1"></p>
+  <p data-t="about2"></p>
+  <p data-t="about3"></p>
+  <p data-t="about4"></p>
+  <div class="row"><button id="about_close" data-t="close"></button></div>
+</dialog>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
